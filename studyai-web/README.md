@@ -1,97 +1,99 @@
 # StudyAI Web
 
-Frontend de **StudyAI**, una plataforma de aprendizaje que ayuda a estudiantes y personas autodidactas a transformar documentos PDF en cuestionarios y herramientas de estudio con inteligencia artificial.
+The **Next.js** frontend for StudyAI, an AI-powered learning platform that turns PDF study material into quizzes.
 
-La aplicación se conecta a [StudyAI API](../studyai-api/README.md), que procesa los documentos, genera cuestionarios con RAG y gestiona los resultados y el progreso de cada usuario.
+[Main project](../README.md) · [Backend](../studyai-api/README.md) · [Español](README.es.md)
 
-## Funcionalidades
+## Product preview
 
-- **Cuenta:** registro, verificación de correo, inicio y cierre de sesión, recuperación de contraseña y perfil de usuario.
-- **Documentos:** carga y administración de archivos PDF, consulta de su contenido y acceso a los cuestionarios asociados.
-- **Cuestionarios:** generación a partir de un documento, con selección de título, dificultad y cantidad de preguntas.
-- **Evaluaciones:** resolución de cuestionarios, consulta de resultados, historial de intentos y revisión de respuestas.
-- **Dashboard:** resumen de actividad, resultados, progreso por documento y logros.
-- **Experiencia adaptable:** interfaz responsive, modos claro y oscuro, preferencia del sistema y soporte para movimiento reducido.
+[![StudyAI Web dashboard](../studyai-media/DashboardWeb1.png)](../studyai-media/DashboardWeb1.png)
 
-## Tecnologías
+[Watch web demo](../studyai-media/WebStudyAI-VersionNuevamasvisible.mp4) · [Watch AI quiz generation](../studyai-media/GenerandoQuizWebconAI.mp4) · [Full showcase](../studyai-media/README.md#web)
 
-| Categoría | Tecnología |
+## Features
+
+- **Account:** registration, email verification, sign-in, sign-out, password recovery and profile.
+- **Documents:** PDF upload and management, content and associated quizzes.
+- **Quizzes:** document-based generation with title, difficulty and question count.
+- **Assessment:** quiz completion, results, attempt history and answer review.
+- **Dashboard:** activity, results, document progress and achievements.
+- **Adaptive interface:** responsive design, light and dark themes, system preferences and reduced motion support.
+
+## Tech stack
+
+| Category | Technology |
 | --- | --- |
-| Framework | Next.js 16 con App Router |
-| Interfaz | React 19 y TypeScript |
-| Estilos | Tailwind CSS 4 y CSS |
-| Gráficas | Recharts |
-| Tipografía | Geist, Geist Mono y Poppins |
-| Gestor de paquetes | pnpm |
-| Backend | FastAPI, PostgreSQL y pgvector |
+| Framework | Next.js 16 with App Router |
+| UI | React 19 and TypeScript |
+| Styling | Tailwind CSS 4 and CSS |
+| Charts | Recharts |
+| Fonts | Geist, Geist Mono and Poppins |
+| Package manager | pnpm |
+| Backend | FastAPI, PostgreSQL and pgvector |
 
-El proyecto utiliza Server Components, Route Handlers, Cache Components, Partial Prefetching y React Compiler. Las animaciones y los controles interactivos se implementan en componentes cliente cuando son necesarios.
+The project uses Server Components, Route Handlers, Cache Components, Partial Prefetching and React Compiler. Client components handle interactive controls and animations where required.
 
-## Requisitos
+## Requirements
 
-- Node.js 20.9 o superior.
-- pnpm 12.16.1. Si tienes Corepack disponible, puedes activarlo con `corepack enable`.
-- [StudyAI API](../studyai-api/README.md) configurada y en ejecución para usar las funciones conectadas.
+- Node.js 20.9 or later.
+- pnpm 12.16.1. If Corepack is available, enable it with `corepack enable`.
+- A configured, running [StudyAI API](../studyai-api/README.md).
 
-## Instalación
+## Installation
 
-Desde la raíz del repositorio:
+From the repository root:
 
 ```bash
 cd studyai-web
 pnpm install
 ```
 
-Crea un archivo `.env.local` dentro de `studyai-web` y configura la dirección base de la API, incluido su prefijo:
+Create `.env.local` inside `studyai-web`:
 
 ```dotenv
 API_BASE_URL=http://127.0.0.1:8000/api/v1
 ```
 
-La dirección debe ser accesible desde el servidor que ejecuta Next.js. Si el backend utiliza otro host o puerto, ajusta el valor. `API_BASE_URL` se utiliza en el servidor y no requiere el prefijo `NEXT_PUBLIC_`.
-
-Inicia el servidor de desarrollo:
+The API address must be reachable from the Next.js server. Adjust the host or port as necessary. This is a server-side variable and does not require the `NEXT_PUBLIC_` prefix.
 
 ```bash
 pnpm dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000). Para configurar PostgreSQL, el correo y la generación con IA, sigue las instrucciones del [backend](../studyai-api/README.md).
+Open [http://localhost:3000](http://localhost:3000). See the [backend guide](../studyai-api/README.md) for PostgreSQL, email and AI configuration.
 
-## Comandos
-
-Ejecuta estos comandos desde `studyai-web`:
+## Commands
 
 ```bash
-pnpm dev                # Desarrollo
-pnpm exec tsc --noEmit  # Comprobación de tipos
+pnpm dev                # Development
+pnpm exec tsc --noEmit  # Type checking
 pnpm lint               # ESLint
-pnpm build              # Compilación de producción
-pnpm start              # Servidor de producción, después del build
+pnpm build              # Production build
+pnpm start              # Production server after building
 ```
 
-## Estructura
+## Structure
 
 ```text
 studyai-web/
 ├── src/
-│   ├── app/          # Rutas, layouts y Route Handlers de Next.js
-│   ├── assets/       # Iconos, fuentes y recursos visuales
-│   ├── components/   # Componentes de interfaz
-│   ├── lib/          # Acceso a la API, sesión y validaciones
-│   └── types/        # Tipos de datos compartidos
-├── public/           # Archivos estáticos
-├── next.config.ts    # Configuración de Next.js
+│   ├── app/          # Next.js routes, layouts and Route Handlers
+│   ├── assets/       # Icons, fonts and visual assets
+│   ├── components/   # UI components
+│   ├── lib/          # API access, sessions and validation
+│   └── types/        # Shared data types
+├── public/           # Static files
+├── next.config.ts
 ├── package.json
 └── pnpm-lock.yaml
 ```
 
-## Autenticación y comunicación con la API
+## Authentication and API communication
 
-El navegador interactúa con rutas de Next.js para las operaciones que necesitan el backend. La aplicación mantiene el token de sesión en una cookie HttpOnly y realiza las llamadas autenticadas desde el servidor. Los módulos marcados como `server-only` mantienen la configuración privada fuera del código cliente.
+The browser uses Next.js routes for backend operations. The session token is stored in an HttpOnly cookie, and authenticated API calls are made on the server. Modules marked `server-only` keep private configuration out of client code.
 
-Los archivos `.env.local` y otros archivos de entorno están excluidos de Git. No subas secretos, credenciales ni tokens al repositorio.
+Environment files are excluded from Git. Never commit secrets, credentials or tokens.
 
-## Estado del proyecto
+## Status
 
-StudyAI está en desarrollo. El frontend incluye las vistas principales de autenticación, documentos, cuestionarios y seguimiento; su funcionamiento completo requiere el backend y sus servicios configurados.
+In development. Authentication, documents, quizzes and progress views are implemented; full functionality requires configured backend services.

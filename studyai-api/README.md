@@ -1,105 +1,86 @@
+# StudyAI API
 
-# StudyAI API 🎓
+The backend of StudyAI, an AI-powered learning platform that uses retrieval-augmented generation (RAG) to turn PDF documents into personalized quizzes.
 
-Backend de **StudyAI**, una plataforma educativa que utiliza inteligencia artificial y Retrieval-Augmented Generation (RAG) para transformar documentos PDF en cuestionarios personalizados y facilitar el aprendizaje.
+[Main project](../README.md) · [Español](README.es.md)
 
-Los estudiantes pueden cargar sus documentos, generar evaluaciones con IA, responder preguntas, consultar sus calificaciones y visualizar su progreso académico.
+## Features
 
-## Funcionalidades
+- JWT authentication, registration and email verification.
+- PDF upload, processing, retrieval and deletion.
+- Text extraction, page-level chunking and embeddings.
+- Semantic search with PostgreSQL and pgvector, scoped to the user's documents.
+- Quiz generation with Gemini, configurable difficulty and question count.
+- Multiple-choice assessment, automatic grading and explanations.
+- Attempt history, document progress, achievements and dashboard statistics.
 
-- **Autenticación:** registro de usuarios, verificación de correo electrónico e inicio de sesión con JWT.
-- **Gestión de documentos:** carga, procesamiento, consulta y eliminación de archivos PDF.
-- **Procesamiento inteligente:** extracción de texto, fragmentación por páginas y generación de embeddings.
-- **Búsqueda semántica:** recuperación de información mediante PostgreSQL y pgvector, restringida a los documentos del usuario.
-- **Generación de cuestionarios:** creación automática de preguntas con Gemini y RAG, seleccionando dificultad y cantidad.
-- **Evaluaciones:** preguntas de opción múltiple, corrección automática, calificaciones y explicaciones.
-- **Historial académico:** registro de intentos y resultados anteriores.
-- **Progreso:** estadísticas generales e individuales por documento.
-- **Logros:** reconocimiento de metas académicas mediante un sistema de logros.
-- **Dashboard:** consulta unificada del progreso, documentos y logros.
+## Tech stack
 
-## Tecnologías
-
-| Categoría | Tecnología |
-|---|---|
-| Lenguaje | Python 3.12 |
+| Category | Technology |
+| --- | --- |
+| Language | Python 3.12 |
 | Framework | FastAPI |
-| Validación | Pydantic |
-| Base de datos | PostgreSQL 17 |
-| Búsqueda vectorial | pgvector |
-| Acceso a datos | SQLAlchemy Core y SQL directo |
-| Migraciones | Alembic |
-| Inteligencia artificial | Google Gemini |
+| Validation | Pydantic |
+| Database | PostgreSQL 17 |
+| Vector search | pgvector |
+| Data access | SQLAlchemy Core and direct SQL |
+| Migrations | Alembic |
+| AI | Google Gemini |
 | Embeddings | multilingual-e5-small |
-| Machine Learning | Sentence Transformers y PyTorch |
-| Documentos | PyPDF |
-| Autenticación | JWT y Argon2id |
-| Infraestructura | Docker |
-| Pruebas | Pytest |
+| Machine learning | Sentence Transformers and PyTorch |
+| Documents | PyPDF |
+| Authentication | JWT and Argon2id |
+| Infrastructure | Docker |
+| Testing | Pytest |
 
-## Arquitectura
-
-El backend utiliza una arquitectura por capas para separar las responsabilidades de la aplicación.
+## Architecture
 
 ```text
 studyai-api/
 ├── app/
-│   ├── api/v1/routers/   # Endpoints REST
-│   ├── core/             # Configuración y seguridad
-│   ├── db/               # Conexión a PostgreSQL
-│   ├── repositories/     # Consultas SQL
-│   ├── schemas/          # Modelos Pydantic
-│   ├── services/         # Lógica de negocio e IA
+│   ├── api/v1/routers/   # REST endpoints
+│   ├── core/             # Configuration and security
+│   ├── db/               # PostgreSQL connection
+│   ├── repositories/     # SQL queries
+│   ├── schemas/          # Pydantic models
+│   ├── services/         # Business logic and AI
 │   └── main.py
-├── migrations/           # Migraciones Alembic
-├── test/                 # Pruebas automatizadas
+├── migrations/           # Alembic migrations
+├── test/                 # Automated tests
 ├── alembic.ini
 ├── .env.example
 └── requirements.txt
 ```
 
-El acceso a datos se realiza mediante consultas SQL parametrizadas y transacciones, sin utilizar un ORM.
+Data access uses parameterized SQL queries and transactions without an ORM.
 
-## Funcionamiento de RAG
+## RAG workflow
 
-StudyAI utiliza dos componentes de inteligencia artificial con responsabilidades diferentes.
+`multilingual-e5-small` produces 384-dimensional embeddings; Google Gemini generates questions, choices and explanations from retrieved document context.
 
-**multilingual-e5-small:** genera embeddings de 384 dimensiones para representar semánticamente los fragmentos de documentos.
+1. Upload a PDF.
+2. Extract text and split it into chunks.
+3. Generate embeddings and store them in PostgreSQL.
+4. Retrieve relevant chunks with pgvector.
+5. Generate questions using Gemini and the retrieved context.
+6. Validate the question structure with Pydantic and persist the quiz.
+7. Submit answers, receive a grade and update history, progress and achievements.
 
-**Google Gemini:** genera preguntas, opciones y explicaciones utilizando la información recuperada del documento.
+## Getting started
 
-### Flujo de generación de cuestionarios
+Requirements: Python 3.12, Docker Desktop, PostgreSQL with pgvector, Git.
 
-1. El estudiante carga un archivo PDF.
-2. El backend extrae el texto y lo divide en fragmentos.
-3. Se generan embeddings y se almacenan en PostgreSQL.
-4. pgvector recupera los fragmentos relevantes del documento seleccionado.
-5. Gemini genera el cuestionario utilizando ese contexto.
-6. Pydantic valida la estructura de las preguntas.
-7. PostgreSQL almacena el cuestionario generado.
-8. El estudiante responde y recibe su calificación.
-9. StudyAI actualiza el historial, progreso y logros.
+### 1. Start PostgreSQL
 
-## Instalación
-
-### Requisitos
-
-- Python 3.12
-- Docker Desktop
-- PostgreSQL con pgvector
-- Git
-
-### 1. Iniciar PostgreSQL
-
-Desde la raíz del proyecto, donde se encuentra `compose.yaml`:
+From the repository root:
 
 ```powershell
 docker compose up -d
 ```
 
-### 2. Configurar el entorno virtual
+### 2. Create a virtual environment
 
-Desde `studyai-api/`:
+From `studyai-api/`:
 
 ```powershell
 python -m venv .venv
@@ -107,76 +88,61 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-### 3. Variables de entorno
-
-Crear el archivo `.env` a partir de `.env.example`:
+### 3. Configure environment variables
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Configurar la conexión PostgreSQL, los secretos JWT, el servicio de correo y `GEMINI_API_KEY`.
+Configure PostgreSQL, JWT secrets, email and `GEMINI_API_KEY`. Never commit environment secrets.
 
-Los archivos `.env` contienen información sensible y no deben incorporarse al repositorio.
-
-### 4. Aplicar migraciones
+### 4. Apply migrations
 
 ```powershell
 python -m alembic upgrade head
 ```
 
-El proyecto utiliza `studyai_db` para desarrollo y `studyai_test_db` para pruebas automatizadas.
+The project uses `studyai_db` for development and `studyai_test_db` for automated tests.
 
-### 5. Iniciar FastAPI
+### 5. Start FastAPI
 
 ```powershell
 python -m uvicorn app.main:app --reload
 ```
 
-La API estará disponible en:
+[Swagger UI](http://127.0.0.1:8000/docs) · [ReDoc](http://127.0.0.1:8000/redoc)
 
-- Swagger: http://127.0.0.1:8000/docs
-- ReDoc: http://127.0.0.1:8000/redoc
+## REST API
 
-## API REST
+Endpoints use the `/api/v1` prefix.
 
-Los principales endpoints están disponibles bajo el prefijo `/api/v1`.
-
-| Módulo | Endpoints |
-|---|---|
-| Autenticación | `/auth/register`, `/auth/login`, `/auth/me`, `/auth/verify-email` |
-| Documentos | `/documents`, `/documents/upload`, `/documents/{document_id}` |
-| Búsqueda semántica | `/search` |
-| Cuestionarios | `/quizzes`, `/quizzes/generate`, `/quizzes/{quiz_id}` |
-| Evaluaciones | `/quizzes/{quiz_id}/submit` |
-| Intentos | `/quizzes/{quiz_id}/attempts` |
-| Revisión | `/quizzes/{quiz_id}/attempts/{attempt_id}` |
-| Progreso | `/progress`, `/progress/documents` |
-| Logros | `/achievements` |
+| Module | Endpoints |
+| --- | --- |
+| Authentication | `/auth/register`, `/auth/login`, `/auth/me`, `/auth/verify-email` |
+| Documents | `/documents`, `/documents/upload`, `/documents/{document_id}` |
+| Semantic search | `/search` |
+| Quizzes | `/quizzes`, `/quizzes/generate`, `/quizzes/{quiz_id}` |
+| Assessment | `/quizzes/{quiz_id}/submit` |
+| Attempts | `/quizzes/{quiz_id}/attempts` |
+| Review | `/quizzes/{quiz_id}/attempts/{attempt_id}` |
+| Progress | `/progress`, `/progress/documents` |
+| Achievements | `/achievements` |
 | Dashboard | `/dashboard` |
 
-La documentación interactiva de FastAPI contiene los métodos HTTP, parámetros, esquemas y respuestas de cada endpoint.
+See the interactive FastAPI documentation for methods, parameters, schemas and responses.
 
-## Seguridad
+## Security
 
-StudyAI implementa autenticación JWT, contraseñas protegidas con Argon2id, verificación de correo y autorización por propietario.
+JWT authentication, Argon2id password hashing, email verification and owner-based authorization. Document, quiz and result queries are scoped to the authenticated user. Correct answers are not exposed before assessment submission.
 
-Las consultas a documentos, cuestionarios y resultados están restringidas al usuario autenticado. Las respuestas correctas de los cuestionarios no se exponen antes de entregar una evaluación.
+## Testing
 
-## Pruebas
-
-El proyecto cuenta con pruebas automatizadas mediante Pytest, incluyendo validaciones funcionales, integraciones con PostgreSQL, autenticación y controles de autorización.
-
-Ejecutar las pruebas:
+Pytest covers functional checks, PostgreSQL integration, authentication and authorization.
 
 ```powershell
 python -m pytest -v
 ```
 
-## Estado del proyecto
+## Project status
 
-**Backend:** funcionalidades principales implementadas y verificadas.
-
-**Pendiente:** integración con el frontend, mejoras de experiencia de usuario, configuración de producción y despliegue.
-
-El frontend se desarrollará utilizando Next.js, TypeScript y Tailwind CSS.
+Core backend functionality is implemented. The Web and Mobile clients use the shared API. Production configuration and deployment remain future work.
