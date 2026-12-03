@@ -23,6 +23,77 @@ StudyAI es un proyecto full-stack en desarrollo que integra una aplicación web,
 | **Next.js + React** | **React Native + Expo** | **FastAPI + PostgreSQL** |
 | Dashboard, documentos, cuestionarios y estadísticas. | Documentos, cuestionarios, progreso y logros desde el teléfono. | Autenticación, procesamiento de PDF, RAG, generación con IA y persistencia. |
 
+## StudyAI en acción
+
+Demostraciones y capturas reales de las aplicaciones Web y Mobile.
+
+### Web
+
+| Demostración | Video |
+| --- | --- |
+| Recorrido por la aplicación Web | [Ver demo Web](studyai-media/WebStudyAI-VersionNuevamasvisible.mp4) |
+| Generación de cuestionarios con IA | [Ver generación desde un PDF](studyai-media/GenerandoQuizWebconAI.mp4) |
+| Interfaz en modo claro y oscuro | [Ver cambio de tema](studyai-media/DarkLigthWeb.mp4) |
+
+<p align="center">
+  <a href="studyai-media/DashboardWeb1.png"><img src="studyai-media/DashboardWeb1.png" alt="Dashboard de StudyAI Web" width="920"></a>
+  <br><sub><b>Dashboard Web</b></sub>
+</p>
+
+<table>
+<tr>
+<td align="center" valign="top"><a href="studyai-media/DocumentosWeb.png"><img src="studyai-media/DocumentosWeb.png" alt="Biblioteca de documentos" width="440"></a><br><sub><b>Biblioteca de documentos</b></sub></td>
+<td align="center" valign="top"><a href="studyai-media/VerDocumentoWebGenerarQuiz.png"><img src="studyai-media/VerDocumentoWebGenerarQuiz.png" alt="Generación de cuestionarios" width="440"></a><br><sub><b>Generación de cuestionarios</b></sub></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td align="center" valign="top"><a href="studyai-media/ResolverQuizWeb.png"><img src="studyai-media/ResolverQuizWeb.png" alt="Resolución de cuestionarios" width="440"></a><br><sub><b>Resolución de cuestionarios</b></sub></td>
+<td align="center" valign="top"><a href="studyai-media/RevisionQuizz-ExplicaPorqueMalaoBuena.png"><img src="studyai-media/RevisionQuizz-ExplicaPorqueMalaoBuena.png" alt="Revisión y retroalimentación" width="440"></a><br><sub><b>Revisión y retroalimentación</b></sub></td>
+</tr>
+</table>
+
+<details>
+<summary>Más capturas Web</summary>
+
+<table>
+<tr>
+<td align="center" valign="top"><a href="studyai-media/DashboardWeb2.png"><img src="studyai-media/DashboardWeb2.png" alt="Dashboard — vista adicional" width="440"></a><br><sub><b>Dashboard — vista adicional</b></sub></td>
+<td align="center" valign="top"><a href="studyai-media/DashboardWeb3.png"><img src="studyai-media/DashboardWeb3.png" alt="Dashboard — vista adicional" width="440"></a><br><sub><b>Dashboard — vista adicional</b></sub></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td align="center" valign="top"><a href="studyai-media/CuestionariosWeb1.png"><img src="studyai-media/CuestionariosWeb1.png" alt="Cuestionarios" width="440"></a><br><sub><b>Cuestionarios</b></sub></td>
+<td align="center" valign="top"><a href="studyai-media/Historial-Intentos-Web1.png"><img src="studyai-media/Historial-Intentos-Web1.png" alt="Historial de intentos" width="440"></a><br><sub><b>Historial de intentos</b></sub></td>
+</tr>
+</table>
+
+[Ver todas las capturas Web](studyai-media/web)
+
+</details>
+
+### Mobile
+
+| Demostración | Video |
+| --- | --- |
+| Recorrido por la aplicación móvil | [Ver demo Mobile](studyai-media/Movil-VersionMejorada.mp4) |
+| Generación de cuestionarios con IA | [Ver generación desde un PDF](studyai-media/Movil-GenerandoQuizz.mp4) |
+
+<table>
+<tr>
+<td align="center" valign="top"><a href="studyai-media/mobile/WhatsApp%20Image%202026-11-23%20at%201.57.07%20AM.jpeg"><img src="studyai-media/mobile/WhatsApp%20Image%202026-11-23%20at%201.57.07%20AM.jpeg" alt="Inicio y rendimiento" width="240"></a><br><sub><b>Inicio y rendimiento</b></sub></td>
+<td align="center" valign="top"><a href="studyai-media/mobile/WhatsApp%20Image%202026-11-23%20at%201.57.08%20AM%20%283%29.jpeg"><img src="studyai-media/mobile/WhatsApp%20Image%202026-11-23%20at%201.57.08%20AM%20%283%29.jpeg" alt="Configurar cuestionario" width="240"></a><br><sub><b>Configurar cuestionario</b></sub></td>
+<td align="center" valign="top"><a href="studyai-media/mobile/WhatsApp%20Image%202026-11-23%20at%201.57.08%20AM.jpeg"><img src="studyai-media/mobile/WhatsApp%20Image%202026-11-23%20at%201.57.08%20AM.jpeg" alt="Progreso por tema" width="240"></a><br><sub><b>Progreso por tema</b></sub></td>
+</tr>
+</table>
+
+[Ver la galería completa de StudyAI Mobile](studyai-mobile/README.md#capturas-de-la-aplicación).
+
+Los enlaces de video abren los archivos en GitHub; según el navegador, puede ser necesario descargarlos para reproducirlos.
+
 ## Funcionalidades
 
 - **Documentos PDF:** subir, consultar y administrar material de estudio.
@@ -67,7 +138,8 @@ flowchart TB
 StudyAI/
 ├── studyai-api/       # API, IA y persistencia
 ├── studyai-web/       # Cliente web
-└── studyai-mobile/    # Aplicación móvil
+├── studyai-mobile/    # Aplicación móvil
+└── studyai-media/     # Capturas y demostraciones
 ```
 
 ## Instalación
